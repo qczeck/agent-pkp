@@ -9,14 +9,15 @@ from pkp_api import PKPApi, format_delay_response
 
 load_dotenv()
 
-USE_MOCK = os.environ.get("USE_MOCK", "").lower() in ("1", "true", "yes")
+api_key = os.environ.get("API_KEY", "")
+USE_MOCK = os.environ.get("USE_MOCK", "").lower() in ("1", "true", "yes") or not api_key
 
 if USE_MOCK:
     from mock_pkp_api import MockPKPApi
     pkp = MockPKPApi()
     print(">>> Tryb MOCK - uzywam danych testowych")
 else:
-    pkp = PKPApi(os.environ["API_KEY"])
+    pkp = PKPApi(api_key)
 
 stations_dict: dict = {}
 
